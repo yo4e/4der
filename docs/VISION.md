@@ -24,6 +24,8 @@ The North Star story, [`stories/2046-08-16.md`](../stories/2046-08-16.md), descr
 
 Nothing in that story needs to be treated as a literal UI specification. It exists to preserve the scale of the idea.
 
+*The [concept illustration of the office turning into a beach](images/4der-office-to-beach.png) was created with GPT Astra Pro on December 22, 2026.*
+
 ## Personal worlds, not one giant platform
 
 4der should not require one canonical city, one official map, or one company-operated universe.

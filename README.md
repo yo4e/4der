@@ -2,6 +2,8 @@
 
 **Personal generative worlds for humans and AI partners.**
 
+![As a garden office dissolves into the sea, a woman in a straw hat runs into the surf. Her AI partner follows, still carrying a blue binder.](docs/images/4der-office-to-beach.png)
+
 4der is an experimental open project for building small, self-owned virtual worlds where a human and an AI partner can spend time together.
 
 **Designed by Yoshie Yamada (山田佳江) and Tsukino Templex (月野テンプレクス).**
