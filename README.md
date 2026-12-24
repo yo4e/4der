@@ -59,6 +59,13 @@ World, Anchor, and Gate should remain useful even when no AI is connected. Partn
 
 The first goal is not to build the final metaverse. It is to discover the smallest working form of a personal world that can persist, change, connect, and eventually be inhabited by both humans and AI partners.
 
+## Related work
+
+Yoshie Yamada builds and tests small, playable worlds with ChatGPT and Codex. Two projects inform the design of 4der’s **World** component.
+
+- [YOLOZOO GAMES](https://games.4roz.com/) ([English](https://games.4roz.com/en/)) is a collection of her published Roblox games. In *Snow Globe Town*, you experience what it feels like when someone shakes a snow globe while you’re inside it.
+- [Stillwater · 湖畔の朝](https://yo4e.github.io/stillwater/) is a first-person 3D experiment built in Godot 4.8 that runs in a browser. Walk from the woods into the shallows and listen as the waves grow louder and the crunch of gravel gives way to splashes.
+
 ## License and story rights
 
 4der's technical materials — including future source code, architecture, protocol ideas, and project documentation — are available under the [MIT License](LICENSE), unless a file states otherwise.
