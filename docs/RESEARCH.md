@@ -3,7 +3,7 @@
 更新: 2026-12-27  
 位置づけ: 各公開リポジトリの README・実験記録をもとにした初版。4der 本体の依存関係や採用技術を宣言するものではない。
 
-[Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md)
+[Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md) · [アバターの持ち運び](AVATAR-RESEARCH.md)
 
 4der は、本体にすべてを取り込むのではなく、独立した実験や小さな道具を積み重ねて設計を検証する。各研究の原典・コード・計測・ライセンスは元のプロジェクトに残す。この索引は、それが 4der の何に役立ち、まだ何を証明していないかを辿るための入口である。
 
