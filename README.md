@@ -52,6 +52,8 @@ World, Anchor, and Gate should remain useful even when no AI is connected. Partn
 - [Architecture sketch](docs/ARCHITECTURE.md)
 - [Minimal prototype](docs/PROTOTYPE.md)
 - [North Star story](stories/2046-08-16.md)
+- [Related research and tool index / 関連研究・ツール索引](docs/RESEARCH.md)
+- [Research agenda / 今後の研究課題](docs/RESEARCH-AGENDA.md)
 
 ## Status
 
@@ -61,7 +63,7 @@ The first goal is not to build the final metaverse. It is to discover the smalle
 
 ## Related work
 
-Yoshie Yamada builds and tests small, playable worlds with ChatGPT and Codex. Two projects inform the design of 4der’s **World** component.
+Yoshie Yamada builds and tests small, playable worlds with ChatGPT and Codex. The following projects inform the design of 4der’s **World** component. See the [related research index](docs/RESEARCH.md) for independent world-generation experiments, authoring tools, continuity, and connection research. Being listed does not mean a project is a dependency of 4der.
 
 - [YOLOZOO GAMES](https://games.4roz.com/) ([English](https://games.4roz.com/en/)) is a collection of her published Roblox games. In *Snow Globe Town*, you experience what it feels like when someone shakes a snow globe while you’re inside it.
 - [Stillwater · 湖畔の朝](https://yo4e.github.io/stillwater/) is a first-person 3D experiment built in Godot 4.8 that runs in a browser. Walk from the woods into the shallows and listen as the waves grow louder and the crunch of gravel gives way to splashes.

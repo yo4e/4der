@@ -1,0 +1,54 @@
+# 4der — Related work / 関連研究・ツール索引
+
+更新: 2026-12-27  
+位置づけ: 各公開リポジトリの README・実験記録をもとにした初版。4der 本体の依存関係や採用技術を宣言するものではない。
+
+[Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md)
+
+4der は、本体にすべてを取り込むのではなく、独立した実験や小さな道具を積み重ねて設計を検証する。各研究の原典・コード・計測・ライセンスは元のプロジェクトに残す。この索引は、それが 4der の何に役立ち、まだ何を証明していないかを辿るための入口である。
+
+## 1. 直接関連する実験・ツール
+
+| Project | 4der の要素 | 現在の成果・位置づけ | 未確認・次の接点 |
+| --- | --- | --- | --- |
+| [Petite Tomatoes](https://github.com/yo4e/PetiteTomatoes) · [Demo](https://yo4e.github.io/PetiteTomatoes/) | World / Anchor | 小さな生成データとシードから同じ形を再現する WebGL 2 実験。岩、白樺林、球・曲面の比較、木漏れ日の谷。距離による細部の再生成。 | 配信容量と実行時メモリを別々に測る。共通ライブラリ、全世界の容量・編集履歴管理 API は未完成。写真級の上限を探る別軸にも手法を参照できる。 |
+| [Little L](https://github.com/yo4e/LittleL) · [Demo](https://yo4e.github.io/LittleL/) | World / Partner | AI と人間が小さなテキストで 3D 情景を記述し、JSON パッチで動作中の世界を変える言語と renderer。Classic / Real の比較あり。 | 4der の世界操作契約と接続できるか。複数人同期、持続する Anchor、一般的な自然言語生成は別途検証。 |
+| [Worldseed](https://github.com/yo4e/4der-worldseed) · [Demo](https://yo4e.github.io/4der-worldseed/) | World / Anchor | 地形・暮らす場所・建物を種や線から生成し、環境が変わっても机やメモの対応を保持する独立実験。JSON 保存・復元、屋内探索、Little L 工房。 | 4der 本体ではない。シードと変更履歴の契約、継続性の識別、描画層の交換、Gate / Partner との接続を検証する。 |
+| [Stillwater](https://github.com/yo4e/stillwater) · [Demo](https://yo4e.github.io/stillwater/) | World | Godot 製の小さな湖畔。水面・反射、風・木々・足音、距離連動の環境音、ベンチ。現行 README に約 19.4 MB の Web 版計測。 | 視覚と聴覚を同期する居場所の研究。別エンジンでも体験を再現できるか。 |
+| [YomPUB](https://github.com/yo4e/YomPUB) · [Viewer](https://yo4e.github.io/YomPUB/) | Anchor / World | 人が読める book.md と画像フォルダ、最小 parser / CLI / Viewer。縦書き・ルビ・RTL・埋め込み実証。Core は draft。 | 仕様・実装を再点検し、軽量な Writer と接続する。互換性の確定、保存・再読込、埋め込み先での入力・アクセシビリティ。 |
+| [yompub-site-template](https://github.com/yo4e/yompub-site-template) · [書棚](https://yo4e.github.io/yompub-site-template/) | Anchor / World | YomPUB を別の静的サイトへ組み込み、本棚から本を読む小さなホストの実証。 | 4der の Anchor shelf やノート表示の参考。元原稿と表示を分離。 |
+| [YOLOZOO GAMES](https://games.4roz.com/) | World | 公開 Roblox 作品による実体験の蓄積。城下町、星空のキャンプ、雪の町などで、歩ける高密度景観や環境音、空間の演出を検証。 | Roblox 固有の仕組みをそのまま採用する前提ではない。操作性、端末負荷、没入感の比較基準にする。 |
+
+### 各実験の内部記録
+
+- Petite Tomatoes: [使える道具](https://github.com/yo4e/PetiteTomatoes/blob/main/TOOLS.md) · [移植](https://github.com/yo4e/PetiteTomatoes/blob/main/PORTING.md) · [実験04](https://github.com/yo4e/PetiteTomatoes/blob/main/EXPERIMENT_04.md) · [木漏れ日の谷](https://yo4e.github.io/PetiteTomatoes/valley/)
+- Little L: [稼働中の情景編集・renderer 比較](https://yo4e.github.io/LittleL/studio.html?lang=en&render=real)
+- Worldseed: [先行研究](https://github.com/yo4e/4der-worldseed/blob/main/RESEARCH.md) · [検証結果](https://github.com/yo4e/4der-worldseed/blob/main/VERIFICATION.md) · [室内](https://github.com/yo4e/4der-worldseed/blob/main/INDOORS.md) · [机の復元作例](https://yo4e.github.io/4der-worldseed/#demo=desk)
+- Stillwater: [景観と音の改修記録](https://github.com/yo4e/stillwater/blob/main/LAKESIDE.md)
+- YomPUB: [埋め込み API](https://github.com/yo4e/YomPUB/blob/main/docs/EMBEDDING.md) · [現在の継続課題](https://github.com/yo4e/YomPUB/issues/9)
+
+## 2. 応用候補・周辺研究
+
+以下は直接の4der実装として作られたとは限らない。現在の研究を見直す中で、転用可能な設計・実験として候補に加えたもの。統合や再実装の決定ではない。
+
+| Project | 関連する課題 | 利用できる知見・状態 |
+| --- | --- | --- |
+| [MDeco](https://github.com/yo4e/MDeco) | Anchor / World | 素の Markdown と表示テーマの分離。構想段階で、多数の独自記法を持ち込まない情報環境の参考。 |
+| [DOGAGA](https://github.com/yo4e/DOGAGA) · [App](https://dogaga.pages.dev) | Partner / World | ブラウザ local-first 編集器。人間とAIが同じ live state・command executor を利用し、提案を人間が確認する WebMCP 実装。創作ツールの境界設計に参考。 |
+| [WorldSimSeed](https://github.com/yo4e/WorldSimSeed) | World | 人とAIが読めるルールで小さな世界を繰り返し実行する実験。公開 v0.1.0 と main の追加実験を区別する。見た目とは独立した時間・イベント・世界規則の候補。 |
+| [nanne](https://github.com/yo4e/nanne) | Gate | URL を共有する小さな自己ホスト可能な通信路。必要時だけ接続する UX の参考。恒久的な世界同士の共通プロトコルには未対応。 |
+| [ggpt-3](https://github.com/yo4e/ggpt-3) · [Demo](https://yo4e.github.io/ggpt-3/) | World / Anchor / Partner | 状況内存在の小さな実験。世界・記憶・身体状態・言語を分離し、LLMなし・ローカル保存で動作する。4der の外部 Partner を置き換えるものではない。 |
+| [NOZOMI Beings](https://github.com/yo4e/NOZOMI-Beings) | World / Partner | 状態・欲求・記憶・関係から行動選択する研究プロトタイプ。人間が指示しない時にも動く住民の研究に参考。 |
+| [RINGRIUM](https://github.com/yo4e/RINGRIUM) | World / Gate | 観察者がいなくても続く一つの公開世界の構想・研究。複数人が同じ「今」を見ること、永続状態の扱いが参考。個人分散型4derとは目的が異なる。 |
+| [templex-soul](https://github.com/yo4e/templex-soul) | Anchor / Partner | AI語り手の公開された可搬型継続コア。モデル変更と同一性の連続を考える実例。4der の汎用的な内部データ仕様ではない。 |
+| [repo-remote](https://github.com/yo4e/repo-remote) | Partner | 明示的な許可、狭い命令、検証可能な結果という操作境界の実装例。GitHub専用であり汎用4der操作ツールではない。 |
+
+## 3. 研究の整理方法
+
+- **直接関連**、**応用候補**、**外部の先行研究・類似事例** を区別する。公開デモがあることは、本体への採用や実用レベルを証明しない。
+- 外部資料は、原典の技術・再現条件・ライセンス・4der に活かせること・活かせないことを記録する。各実験の先行研究文書が既にある場合はリンクし、重複した原稿を増やさない。
+- 容量や性能は測定条件ごとに比較する（配信ファイル、ピークメモリ、GPU使用量、ロード時間、描画フレーム時間、再生成精度を混同しない）。
+- 公開リポジトリのみを列挙する。個人の世界の実データ、非公開の資料・認証情報はここに置かない。
+- 更新の際は、各プロジェクトの README / 検証記録・リリースを根拠に、状態を更新する。この索引は本体への依存固定・統合ではない。
+
+[今後の研究課題へ](RESEARCH-AGENDA.md)
