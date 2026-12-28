@@ -1,6 +1,6 @@
 # 4der — Related work / 関連研究・ツール索引
 
-更新: 2026-12-27  
+更新: 2026-12-28  
 位置づけ: 各公開リポジトリの README・実験記録をもとにした初版。4der 本体の依存関係や採用技術を宣言するものではない。
 
 [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md) · [アバターの持ち運び](AVATAR-RESEARCH.md)
@@ -43,7 +43,18 @@
 | [templex-soul](https://github.com/yo4e/templex-soul) | Anchor / Partner | AI語り手の公開された可搬型継続コア。モデル変更と同一性の連続を考える実例。4der の汎用的な内部データ仕様ではない。 |
 | [repo-remote](https://github.com/yo4e/repo-remote) | Partner | 明示的な許可、狭い命令、検証可能な結果という操作境界の実装例。GitHub専用であり汎用4der操作ツールではない。 |
 
-## 3. 研究の整理方法
+## 3. 外部先行研究：実世界の奥行き推定
+
+### Apple Depth Pro 2（2026-11）
+
+- 原典: [Apple Machine Learning Research](https://machinelearning.apple.com/research/depth-pro-2-monocular) · [論文（arXiv:2611.26603）](https://arxiv.org/abs/2611.26603) · [コード・モデル](https://github.com/apple-aiml-research/ml-depth-pro-2)
+- 関連: World / Anchor。単眼の写真・動画から、各画素の視線方向の奥行き（m）を推定する。輪郭の鮮明さと動画の時間的一貫性の両立を目指す。焦点距離が未知なら推定する。推定深度とカメラパラメータから点群を作れるが、死角を含む完全な3D形状や材質・照明を復元する技術とは異なる。
+- 4der への接点: 実際の小さな部屋や机の写真を、空間の配置・寸法の初期推定や 3D モデル化の下地として使う研究。写真から空間を取り込む入口であり、Viewrawe の高精細描画とは別軸として比較する。深度の推定値を実測寸法・LiDAR と同一視しない。鏡面、透明物、細い物体、遮蔽、焦点距離誤差などを別に検証する。
+- 最小モデル S は 24M パラメータ・重みのダウンロード 97 MB。B は 97M・386 MB、L は 334M・1.3 GB、H+ は 872M・3.5 GB。焦点距離推定器は別途 94 MB。転送量と推論時のメモリは別であり、Apple Silicon MPS と Core ML に対応するが、端末・解像度・動画窓によって速度と必要メモリが変わる。
+- 小規模実験案（未実施）: 公式 S モデルで許諾済みの静止画または公式サンプルを1枚処理し、元画像・カラー深度図・点群を比較する。焦点距離が既知なら渡し、定規や既知寸法の物体で推定値を照合。次に短い動画の深度の揺れを確認する。公式 CLI は `uv run depth-pro-2 predict -m depthpro2-s -i assets/example.jpg -o out/ --save-npz`。Mac にも公式の [Core ML カメラデモ](https://github.com/apple-aiml-research/ml-depth-pro-2/tree/main/demo) がある。静止画の実験ではカメラ権限不要。M4 の実測は未確認。
+- ライセンス: [コードの LICENSE](https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE) と [モデルの LICENSE_MODEL](https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE_MODEL) は異なる。モデルは非商用の科学研究・学術開発に限定され、製品開発や商用利用は範囲外。4der の MIT ライセンスをモデルやその派生物に適用できるという意味ではない。本体への導入は未決定。実験前に条件を確認し、モデル重み・個人の写真をこの公開リポジトリへ格納しない。
+
+## 4. 研究の整理方法
 
 - **直接関連**、**応用候補**、**外部の先行研究・類似事例** を区別する。公開デモがあることは、本体への採用や実用レベルを証明しない。
 - 外部資料は、原典の技術・再現条件・ライセンス・4der に活かせること・活かせないことを記録する。各実験の先行研究文書が既にある場合はリンクし、重複した原稿を増やさない。
