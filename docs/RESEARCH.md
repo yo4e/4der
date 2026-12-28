@@ -70,6 +70,9 @@
 - 都市単位の三次元モデルを提供するプロジェクト。OpenStreetMap から形状を推定する方法に対し、既に整備された都市モデルを入力とする比較候補。北九州市にも整備実績があるが、特定街区の最新版・細部・形式は未確認。
 - 地域・データセットごとに整備年、LOD、変換形式、ライセンス（CC BY 4.0、ODbL など）を確認する。実際の街の最新状態や内部の細部まで再現されるという意味ではない。
 
+- 北九州市の具体的な入口: [2020 年度データの公式ポータル](https://www.geospatial.jp/ckan/dataset/plateau-40100-kitakyushu-shi-2020) · [e-Gov データポータル](https://data.e-gov.go.jp/data/ja/dataset/mlit_20211007_0032/resource/2b105fb2-6aab-4454-b609-677fef07b0e9) · [データ目録（CiNii）](https://cir.nii.ac.jp/crid/1690857923910066048)。2020 年度版の目録では建築物 LOD1/LOD2、道路、地形を収録し、CityGML 一括アーカイブは約 1.6 GB、3D Tiles / MVT は約 633 MB。大きな一括取得より、[PLATEAU VIEW](https://plateauview.mlit.go.jp/) と [配信データセット一覧](https://docs.plateauview.mlit.go.jp/datasets/explorer/) で整備年度・地域・LOD を絞って確認するのが先。
+- 小規模な将来の比較案: 現代の小倉城・紫川周辺の公開街区（約 390 × 330 m、経度・緯度の順で西南東北 `130.8718,33.8830,130.8760,33.8860`）を対象とし、必要になった場合だけ [CityGML ファイル検索 API](https://docs.plateauview.mlit.go.jp/datasets/citygml/#2-citygml-ファイル検索-api) の矩形指定で建物データの候補を探す。API は試験運用中。OSM2World と同じ視点で街区の輪郭、屋根・建物高の実データと推定の違い、初期転送量を比較する。当地の個別地物・現行タイルの配信状況は未検証。これは現代都市の形状比較案であり、歴史的城下町の再現ではない。データ取得・実験は未実施。
+
 ### どこでもロケハン（公開されている類似事例・参照リンクのみ）
 - [公式紹介](https://oyasumi-gamedev.com/tools/rokehan/) · [利用規約（2026-12-01 有効版）](https://oyasumi-gamedev.com/tools/terms/)
 - 実在の街を3Dの漫画背景として扱う公開サービス。作者公式の OSS リポジトリは今回の検索では確認できなかった。
