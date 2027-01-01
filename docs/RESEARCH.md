@@ -1,6 +1,6 @@
 # 4der — Related work / 関連研究・ツール索引
 
-更新: 2026-12-28  
+更新: 2027-01-01  
 位置づけ: 各公開リポジトリの README・実験記録をもとにした初版。4der 本体の依存関係や採用技術を宣言するものではない。
 
 [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md) · [アバターの持ち運び](AVATAR-RESEARCH.md)
@@ -78,7 +78,38 @@
 - 実在の街を3Dの漫画背景として扱う公開サービス。作者公式の OSS リポジトリは今回の検索では確認できなかった。
 - 利用規約には、類似・競合する道具の開発目的の解析、AI への情報提供、出力の再配布などに関する制限がある。第三者による公開ページ由来のコード収集リポジトリは公式ソースとして扱わず、実装調査・流用の対象にしない。ここは公開事例を辿るための書誌情報に留め、4der の実装研究は独立した OSS・オープンデータの公式資料から進める。
 
-## 5. 研究の整理方法
+## 5. 外部 OSS：Web 3D の描画・操作・検証
+
+調査日: 2027-01-01。[参考投稿（KanaWorks_AI）](https://x.com/KanaWorks_AI/status/2138845191582908785) で紹介されたライブラリを、各公式リポジトリ・ライセンスと照合して整理。4der への採用や依存関係の追加ではない。WebGL / Three.js の候補であり、Godot や Roblox にそのまま移植できるわけではない。
+
+**優先:** A = 既存の Viewrawe、Worldseed、Little L 等の小規模比較に先に参照したいもの。B = 必要になる機能に合わせて参照。C = アーキテクチャ次第（例: React 採用時）。
+
+| リポジトリ | 優先 | 4derへの接点・検証の観点 | ライセンス（調査時） |
+| --- | --- | --- | --- |
+| [Three.js](https://github.com/mrdoob/three.js) | A | World。ブラウザ描画の比較基盤。既存独自 renderer を置き換える前提ではない。 | MIT |
+| [postprocessing](https://github.com/pmndrs/postprocessing) | A | World。被写界深度・ブルーム等を独立させ、自然さとフレーム時間を比較。過度な演出は避ける。 | Zlib |
+| [webgl-noise](https://github.com/ashima/webgl-noise) | A | World。GLSL の手続き型ノイズ。水・雲・自然物の周期的な模様や単調さを抑える候補。 | MIT |
+| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | A | World / Partner。視線、床、机上の小物などの空間問い合わせを高速化できるか測る。 | MIT |
+| [glTF Transform](https://github.com/donmccurdy/glTF-Transform) | A | World / Anchor。GLB の診断・重複整理、圧縮比較。編集用 master を保持し、画質と CPU/GPU メモリを別々に測る。 | MIT |
+| [stats.js](https://github.com/mrdoob/stats.js) | A | World。FPS・フレーム時間を観測する簡易計測器。必要ならブラウザの性能計測も併用。 | MIT |
+| [Playwright](https://github.com/microsoft/playwright) | A | World / Partner。固定した視点・操作・画面サイズで回帰試験。実機の体感や VR の代替ではない。 | Apache-2.0 |
+| [lil-gui](https://github.com/georgealways/lil-gui) | B | World。照明・霧・材質のパラメータを手元で調整する開発用操作盤。成果物の情報量は増やさない。 | MIT |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | B | World。波飛沫・風塵・小さな動きなどの粒子表現。発生数、透明物の重なり、負荷を比較。 | MIT |
+| [camera-controls](https://github.com/yomotsu/camera-controls) | B | World / Partner。注目物や作業場所へ自然に視点を移す操作。自由歩行やユーザー操作を不必要に拘束しない。 | MIT |
+| [Tween.js](https://github.com/tweenjs/tween.js) | B | World。物体・UI・光の時間変化と緩急。世界状態の永続化からは分離する。 | MIT（LICENSE 本文） |
+| [Rapier](https://github.com/dimforge/rapier) / [TypeScript bindings](https://github.com/dimforge/rapier/tree/master/typescript) | B | World。小物を置く・持つ・落とす等の物理。旧 rapier.js リポジトリは移行済み。 | Apache-2.0 |
+| [Howler.js](https://github.com/goldfire/howler.js) | B | World。環境音の距離・方向・音量、重ね合わせ。ブラウザの再生制限と音響素材の権利を別途確認。 | MIT |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | C | World。React を選択した実験で宣言的な scene graph と部品の再利用を検討。 | MIT |
+| [Drei](https://github.com/pmndrs/drei) | C | World。React Three Fiber 向け補助部品。React 未採用の本体に先行導入しない。 | MIT |
+
+### 検証の方針
+
+- 1つの小さな居場所（机と窓・水辺など）を基準にする。カメラ、光量、露出、解像度を固定し、効果を1項目ずつ切り替えて画像とフレーム時間を比較。自然な不均一さ、接地影、物体どうしの反射、距離による音の変化が居場所の感覚を増すか確認する。
+- Viewrawe の方針では見た目の上限を優先して探す。軽量化と高精細化を混同せず、GLB の配布サイズ・GPU/CPU メモリ・見た目・端末の操作性を別々に記録。master を破壊的に圧縮しない。
+- 4der の固有要件（World / Anchor / Gate / Partner の分離、ユーザー所有の保存、生成環境変更後の継続性）はこれらの汎用ライブラリで解決済みではない。実験で問題が明確になった機能から調べる。
+- 参照先は公式ソースのみ。ライセンス表示は調査時点のリポジトリ情報で、導入時は固定する版の LICENSE、同梱データ・依存関係、配布条件を改めて確認する。今回はコード・依存関係の取り込みや動作検証は行っていない。
+
+## 6. 研究の整理方法
 
 - **直接関連**、**応用候補**、**外部の先行研究・類似事例** を区別する。公開デモがあることは、本体への採用や実用レベルを証明しない。
 - 外部資料は、原典の技術・再現条件・ライセンス・4der に活かせること・活かせないことを記録する。各実験の先行研究文書が既にある場合はリンクし、重複した原稿を増やさない。
