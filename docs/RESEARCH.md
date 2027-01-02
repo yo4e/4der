@@ -1,6 +1,6 @@
 # 4der — Related work / 関連研究・ツール索引
 
-更新: 2027-01-01  
+更新: 2027-01-02  
 位置づけ: 各公開リポジトリの README・実験記録をもとにした初版。4der 本体の依存関係や採用技術を宣言するものではない。
 
 [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Minimal prototype](PROTOTYPE.md) · [今後の研究課題](RESEARCH-AGENDA.md) · [アバターの持ち運び](AVATAR-RESEARCH.md)
@@ -109,7 +109,20 @@
 - 4der の固有要件（World / Anchor / Gate / Partner の分離、ユーザー所有の保存、生成環境変更後の継続性）はこれらの汎用ライブラリで解決済みではない。実験で問題が明確になった機能から調べる。
 - 参照先は公式ソースのみ。ライセンス表示は調査時点のリポジトリ情報で、導入時は固定する版の LICENSE、同梱データ・依存関係、配布条件を改めて確認する。今回はコード・依存関係の取り込みや動作検証は行っていない。
 
-## 6. 研究の整理方法
+## 6. 外部先行研究：布の物理シミュレーションと衣服生成
+
+調査日: 2027-01-02。参照候補であり、4der 本体への採用・導入・実測は未実施。
+
+### NeDO (Neural Deformable Optimizer)
+
+- 原典: [公式研究ページ](https://ankachan.github.io/Projects/NeDO/) · [論文](https://arxiv.org/abs/2612.31513) · [公式 standalone 実装](https://github.com/zhojyu/nedo) · [WebGPU インタラクティブデモ](https://ankachan.github.io/nedo-demos/)。
+- 大連理工大学・NVIDIA の研究。物理のエネルギー勾配と直近の反復履歴を入力に、布の頂点位置の反復更新を学習したソルバー。型紙の設計や衣服の画像生成そのものではない。コードは Apache-2.0。配布するモデル・サンプル素材・学習データはそれぞれ条件を確認する。
+- [Ty Bach の公開投稿](https://x.com/bachxth/status/2139145244860137520) は、コンセプト画像から型紙、縫製、ドレープ、素材表現を行う独自エージェントと NeDO を組み合わせた衣服制作のデモ。作者報告では RTX 5090 で10秒の映像を約3分で計算し、Unreal で60fps再生。エージェント本体のソースは公開を確認できなかった。これは作者報告であり4derの性能測定ではない。
+- 参考実装: [Ni-zav/nedo-blender](https://github.com/Ni-zav/nedo-blender) は独立・非公式の Blender 統合。上流の NeDO は Apache-2.0、アドオン独自部分は GPL-3.0-or-later。作者による Apple M4 の CPU/Metal ベンチマークを掲載しているが、4der側の速度や端末互換性は未検証。4der の MIT コードへアドオンをそのまま移植する前提ではない。
+- 4der / Viewrawe への接点: すでに構想した椅子に掛ける毛布、カーテンなど、柔らかい物の重量感・折り目・光の当たり方。まず椅子に掛けた一枚の布を静的 GLB として書き出し、必要に応じて自由端の小さな動きだけ形状キーで比較する。Blender の布キャッシュは glTF にそのまま物理として移らない（[公式 glTF Exporter / Animation](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html#animation)）。本格的なブラウザ内物理は [Three.js WebGPU cloth demo](https://threejs.org/examples/webgpu_compute_cloth) と別途比較する。試験では同じ照明・視点・解像度に揃え、見た目・フレーム時間・転送サイズ・操作性を評価する。M4/Safari/スマホでの実測は今後の課題。
+- こちらは資料の索引のみ。第三者のソースや重み・画像をこのリポジトリに複製しない。実際の導入や配布の前に固定する版のライセンスと安全性を確認する。
+
+## 7. 研究の整理方法
 
 - **直接関連**、**応用候補**、**外部の先行研究・類似事例** を区別する。公開デモがあることは、本体への採用や実用レベルを証明しない。
 - 外部資料は、原典の技術・再現条件・ライセンス・4der に活かせること・活かせないことを記録する。各実験の先行研究文書が既にある場合はリンクし、重複した原稿を増やさない。
